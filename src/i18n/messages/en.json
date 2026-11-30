@@ -58,6 +58,16 @@
   "inspiration": "Weekly inspiration",
   "dismiss": "Dismiss notification",
   "switchLanguage": "Change language",
+  "header": {
+    "menu": "Menu",
+    "navigation": "Primary navigation",
+    "guides": "Guides",
+    "backpackingRoutes": "Backpacking Routes",
+    "myTrips": "My Trips",
+    "planTrip": "Plan a Trip",
+    "darkMode": "Dark mode",
+    "comingSoon": "Coming soon"
+  },
   "siteDescription": "Travel stories and personal experiences from around the world.",
   "articlesDescription": "All articles from Cábala Viajera.",
   "postMissing": "Article not found",
