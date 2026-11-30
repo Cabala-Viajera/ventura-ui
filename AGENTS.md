@@ -70,7 +70,7 @@ src/app/
 Use [DESIGN.md](./DESIGN.md) as the source of truth for visual and content decisions. Read the relevant sections before changing a page or component, including its component reference when available.
 
 - Use Tailwind CSS v4 utilities backed by the shared tokens in `src/app/globals.css`. Reuse those tokens for colors, typography, spacing, corner radii, and motion.
-- Pair semantic colors with their matching foregrounds, such as `bg-primary` with `text-on-primary`. Check changes in both light and dark modes, which follow the system preference.
+- Pair semantic colors with their matching foregrounds, such as `bg-primary` with `text-on-primary`. Check changes in both light and dark modes using the header theme toggle. Light mode is the default.
 - Use Crimson Pro for editorial headings, Recursive for body text, navigation, and controls, and Spline Sans Mono with tabular numerals for dates and trail metadata. The locale layout loads all three through `next/font`.
 - **Icons**: Font Awesome v7 with React integration (pre-configured to prevent CSS duplication in layout.tsx)
 
@@ -138,3 +138,13 @@ Note: These are public environment variables (prefixed with `NEXT_PUBLIC_`), so 
 
 ## Ventura CMS
 - Ventura CMS is our CMS for this project always at the same level of the project "../ventura-cms"
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

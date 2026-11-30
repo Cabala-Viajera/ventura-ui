@@ -8,6 +8,7 @@ import type { Metadata } from 'next'
 import { Crimson_Pro, Recursive, Spline_Sans_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { TravelFooter, Header } from '@components'
+import { ThemeProvider } from '../_components/Header/ThemeToggle'
 import '../globals.css'
 
 import { config } from '@fortawesome/fontawesome-svg-core'
@@ -90,9 +91,11 @@ export default async function RootLayout({
     >
       <body className='antialiased'>
         <NextIntlClientProvider>
-          <Header />
-          {children}
-          <TravelFooter />
+          <ThemeProvider>
+            <Header />
+            {children}
+            <TravelFooter />
+          </ThemeProvider>
           <Analytics />
         </NextIntlClientProvider>
       </body>

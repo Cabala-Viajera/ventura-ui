@@ -58,6 +58,16 @@
   "inspiration": "Inspiración semanal",
   "dismiss": "Cerrar notificación",
   "switchLanguage": "Cambiar idioma",
+  "header": {
+    "menu": "Menú",
+    "navigation": "Navegación principal",
+    "guides": "Guías",
+    "backpackingRoutes": "Rutas Mochileras",
+    "myTrips": "Mis Viajes",
+    "planTrip": "Planificar Viaje",
+    "darkMode": "Modo oscuro",
+    "comingSoon": "Próximamente"
+  },
   "siteDescription": "Blog de viajes y experiencias personales alrededor del mundo.",
   "articlesDescription": "Todas las publicaciones de Cábala Viajera.",
   "postMissing": "Publicación no encontrada",

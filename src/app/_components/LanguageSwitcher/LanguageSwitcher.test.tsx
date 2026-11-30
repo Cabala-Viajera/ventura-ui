@@ -46,47 +46,19 @@ describe('language switcher', () => {
       state.pathname = pathname
       state.search = 'q=Mexico&page=3'
       switcher(locale)
-      const trigger = screen.getByRole('button')
-      expect(trigger.textContent).toBe(locale.toUpperCase())
-      fireEvent.click(trigger)
-      const option = screen.getByRole('button', { name: target.toUpperCase() })
-      expect((option as HTMLButtonElement).disabled).toBe(false)
-      fireEvent.click(option)
+      const current = screen.getByRole('button', { pressed: true })
+      expect(current.textContent).toBe(locale.toUpperCase())
+      const alternate = screen.getByRole('button', { pressed: false })
+      expect(alternate.textContent).toBe(target.toUpperCase())
+      fireEvent.click(alternate)
       expect(state.push).toHaveBeenCalledExactlyOnceWith(home)
-      expect(trigger.getAttribute('aria-expanded')).toBe('false')
-      expect(document.activeElement).toBe(trigger)
     }
   )
 
-  it('closes without navigating when selecting the current language', () => {
+  it('keeps the current page when selecting the active language', () => {
     state.pathname = '/mexico'
     switcher()
-    const trigger = screen.getByRole('button')
-    fireEvent.click(trigger)
-    fireEvent.click(screen.getByRole('button', { name: 'ES' }))
+    fireEvent.click(screen.getByRole('button', { name: 'ES', pressed: true }))
     expect(state.push).not.toHaveBeenCalled()
-    expect(trigger.getAttribute('aria-expanded')).toBe('false')
-  })
-
-  it('closes with Escape or an outside click', () => {
-    switcher()
-    const trigger = screen.getByRole('button')
-    fireEvent.click(trigger)
-    fireEvent.keyDown(screen.getByRole('button', { name: 'EN' }), {
-      key: 'Escape',
-    })
-    expect(trigger.getAttribute('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(trigger)
-    fireEvent.click(trigger)
-    fireEvent.pointerDown(document.body)
-    expect(trigger.getAttribute('aria-expanded')).toBe('false')
-  })
-
-  it('closes when keyboard focus leaves the dropdown', () => {
-    switcher()
-    const trigger = screen.getByRole('button')
-    fireEvent.click(trigger)
-    fireEvent.blur(trigger, { relatedTarget: document.body })
-    expect(trigger.getAttribute('aria-expanded')).toBe('false')
   })
 })
