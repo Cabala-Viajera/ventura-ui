@@ -1,22 +1,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { languageFilter, postPath } from '@/i18n/content'
+import { postPath } from '@/i18n/content'
 import type { Post } from '@/app/_models/Post'
-import { sanityClient } from '@utils/sanityClient'
-
-const FEATURED_POST_QUERY = `*[_type == "post" && ${languageFilter}] | order(defined(publishedAt) desc, publishedAt desc, _createdAt desc, _id asc)[0]{ _id, title, description, country, slug{current}, imgUrl{ asset->{ url } } }`
+import { getHomePosts } from '@/app/_utils/homePosts'
 
 export default async function HomeHero() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations()])
   let post: Post | null = null
 
   try {
-    post = await sanityClient.fetch<Post | null>(
-      FEATURED_POST_QUERY,
-      { locale },
-      { perspective: 'published', next: { revalidate: 60 } }
-    )
+    post = (await getHomePosts(locale))[0] ?? null
   } catch {
     // Keep the homepage usable when the CMS is unavailable.
   }

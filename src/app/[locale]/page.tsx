@@ -7,11 +7,9 @@ export default async function Page() {
   return (
     <>
       <HomeHero />
-      <section className='mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10'>
-        <Suspense fallback={<MainBlogListSkeleton />}>
-          <MainBlogList />
-        </Suspense>
-      </section>
+      <Suspense fallback={<MainBlogListSkeleton variant='home' />}>
+        <MainBlogList />
+      </Suspense>
       <AboutMe />
     </>
   )
