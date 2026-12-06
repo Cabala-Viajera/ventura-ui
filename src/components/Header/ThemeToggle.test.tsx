@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { themeStorageKey } from '@/app/_utils/theme'
+import { themeStorageKey } from '@/utils/theme'
 import { ThemeProvider, ThemeToggle } from './ThemeToggle'
 
 function renderToggle() {

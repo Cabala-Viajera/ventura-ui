@@ -1,6 +1,6 @@
 import { faInstagram } from '@fortawesome/free-brands-svg-icons'
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
-import { SOCIAL_LINKS } from '@/app/_utils/constants'
+import { SOCIAL_LINKS } from '@/utils/constants'
 
 export interface TravelFooterSection {
   title: string

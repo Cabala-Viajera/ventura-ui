@@ -4,7 +4,7 @@
 - **Status:** Unknown; approval and currency have not been established.
 - **Figma:** Unknown; no Figma link or frame name was supplied.
 - **Last reviewed:** 2026-12-05; source version and original design date unknown.
-- **Relevant code:** [Home page](../../../src/app/[locale]/page.tsx), [home hero](../../../src/app/_components/HomeHero/), and [author section](../../../src/app/_components/AboutMe/).
+- **Relevant code:** [Home page](../../../src/app/[locale]/page.tsx), [home hero](../../../src/components/HomeHero/), and [author section](../../../src/components/AboutMe/).
 
 ## Variants and exports
 

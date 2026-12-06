@@ -8,9 +8,9 @@ import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons'
 import Link from 'next/link'
 import { PortableText } from '@portabletext/react'
 import type { PortableTextComponents } from '@portabletext/react'
-import { PortableTextImage } from '../../_components/Sanity/SanityComponents'
-import { PortableTextAlert } from '../../_components/PortableTextAlert'
-import { SITE_URL } from '../../_utils/constants'
+import { PortableTextImage } from '@/components/Sanity/SanityComponents'
+import { PortableTextAlert } from '@/components/PortableTextAlert'
+import { SITE_URL } from '@/utils/constants'
 
 export const generateMetadata = async ({
   params,

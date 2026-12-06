@@ -27,39 +27,38 @@ This file provides guidance to AI coding agents (including Claude Code) when wor
 ### Directory Structure
 
 ```
-src/app/
-├── _components/        # Reusable React components (Header, Hero, Card, etc.)
-├── _hooks/             # Custom React hooks
-├── _skeletons/         # Loading skeleton components
-├── _models/            # TypeScript types/interfaces (Post, Footer, etc.)
-├── _utils/             # Utilities (Sanity client, constants)
-├── layout.tsx          # Root layout with Header and Footer
-├── page.tsx            # Home page
-├── [slug]/page.tsx     # Dynamic post pages (for blog articles)
-├── not-found.tsx       # 404 page
-└── globals.css         # Global Tailwind styles
+src/
+├── app/                # Routes, layouts, metadata, and global styles
+│   ├── [locale]/       # Localized pages and root layout
+│   └── api/            # API routes
+├── components/         # Reusable React components
+├── hooks/              # Custom React hooks
+├── models/             # TypeScript types/interfaces
+├── skeletons/          # Loading skeleton components
+├── utils/              # Utilities (Sanity client, constants)
+└── i18n/               # Localization configuration and messages
 ```
 
 ### Key Patterns
 
-**Component Organization**: Each component in `_components/` follows this structure:
+**Component Organization**: Components in `src/components/` generally follow this structure:
 - `ComponentName/ComponentName.tsx` - Main component file
 - `ComponentName/index.ts` - Barrel export for clean imports
-- All components are re-exported in `_components/index.ts` for cleaner imports (`@components`)
+- Shared components are re-exported in `src/components/index.ts` for cleaner imports (`@components`)
 
 **TypeScript Path Aliases** (in tsconfig.json):
 - `@/*` → `src/*` (root alias)
-- `@components` → `src/app/_components/index`
-- `@hooks` → `src/app/_hooks/index`
-- `@utils/sanityClient` → `src/app/_utils/sanity`
-- `@skeletons` → `src/app/_skeletons/index`
-- `@models` → `src/app/_models/index`
+- `@components` → `src/components/index`
+- `@hooks` → `src/hooks/index`
+- `@utils/sanityClient` → `src/utils/sanity`
+- `@skeletons` → `src/skeletons/index`
+- `@models` → `src/models/index`
 
 **Async/Server Components**: Most page components and data-fetching components are async (e.g., `MainBlogList` fetches from Sanity). Use `Suspense` with skeleton loaders for proper UX.
 
 ### Sanity Integration
 
-- **Client setup**: `src/app/_utils/sanity.ts` exports `sanityClient` and `builder` (for image URLs)
+- **Client setup**: `src/utils/sanity.ts` exports `sanityClient` and `builder` (for image URLs)
 - **Environment variables**: 
   - `NEXT_PUBLIC_SANITY_PROJECT_ID` (public)
   - `NEXT_PUBLIC_SANITY_DATASET` (defaults to 'development', public)
@@ -82,13 +81,13 @@ Before visual work, also check the [Figma reference index](./design/references/R
 - **Test discovery**: Files named `*.test.tsx` or `*.test.ts`
 - **React Testing Library**: Available for component testing (`@testing-library/react`)
 - **Test co-location**: Place test files next to the component they test (e.g., `Card.tsx` + `Card.test.tsx`)
-- **Example**: `src/app/_components/Card/Card.test.tsx`
+- **Example**: `src/components/Card/Card.test.tsx`
 
 ### Custom Hooks
 
-- **Location**: `src/app/_hooks/`
+- **Location**: `src/hooks/`
 - **Pattern**: Each custom hook gets its own file
-- **Export**: Re-export all hooks from `_hooks/index.ts` for clean imports via `@hooks`
+- **Export**: Re-export all hooks from `src/hooks/index.ts` for clean imports via `@hooks`
 - **Import**: `import { useCustomHook } from '@hooks'`
 
 ## Git Workflow

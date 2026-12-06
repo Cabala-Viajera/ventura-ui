@@ -8,12 +8,12 @@ import type { Metadata } from 'next'
 import { Crimson_Pro, Recursive, Spline_Sans_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { TravelFooter, Header } from '@components'
-import { ThemeProvider } from '../_components/Header/ThemeToggle'
+import { ThemeProvider } from '@/components/Header/ThemeToggle'
 import '../globals.css'
 
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
-import { SITE_URL } from '../_utils/constants'
+import { SITE_URL } from '@/utils/constants'
 config.autoAddCss = false
 
 const crimsonPro = Crimson_Pro({

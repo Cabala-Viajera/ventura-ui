@@ -11,8 +11,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Card, Error, Pagination, SearchBar } from '@components'
 import { sanityClient } from '@utils/sanityClient'
-import { Post } from '@/app/_models/Post'
-import { SITE_URL } from '../../_utils/constants'
+import { Post } from '@/models/Post'
+import { SITE_URL } from '@/utils/constants'
 
 const PAGE_SIZE = 10
 
