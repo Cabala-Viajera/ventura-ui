@@ -20,11 +20,11 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@components": ["./src/app/_components/index"],
-      "@hooks": ["./src/app/_hooks/index"],
-      "@utils/sanityClient": ["./src/app/_utils/sanity"],
-      "@skeletons": ["./src/app/_skeletons/index"],
-      "@models": ["./src/app/_models/index"]
+      "@components": ["./src/components/index"],
+      "@hooks": ["./src/hooks/index"],
+      "@utils/sanityClient": ["./src/utils/sanity"],
+      "@skeletons": ["./src/skeletons/index"],
+      "@models": ["./src/models/index"]
     }
   },
   "include": [

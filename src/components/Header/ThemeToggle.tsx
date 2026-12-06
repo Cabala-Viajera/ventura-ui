@@ -6,7 +6,7 @@ import { Provider, useAtom, useStore } from 'jotai'
 import { atomWithStorage } from 'jotai/utils'
 import { useTranslations } from 'next-intl'
 import { useEffect, type ReactNode } from 'react'
-import { themeStorageKey } from '@/app/_utils/theme'
+import { themeStorageKey } from '@/utils/theme'
 
 type Theme = 'light' | 'dark'
 

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { staticPath, staticAlternates } from '@/i18n/content'
-import { SITE_URL } from '@/app/_utils/constants'
+import { SITE_URL } from '@/utils/constants'
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()

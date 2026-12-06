@@ -7,7 +7,7 @@ vi.mock('@components', async () => ({
   AboutMe: () => null,
 }))
 
-vi.mock('@/app/_components/HomeHero/HomeHero', () => ({
+vi.mock('@/components/HomeHero/HomeHero', () => ({
   default: () => <h1>Featured article</h1>,
 }))
 

@@ -1,10 +1,10 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { postPath, staticPath } from '@/i18n/content'
-import Error from '@/app/_components/Error/Error'
-import { getHomePosts } from '@/app/_utils/homePosts'
+import Error from '@/components/Error/Error'
+import { getHomePosts } from '@/utils/homePosts'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { Post } from '@/app/_models/Post'
+import type { Post } from '@/models/Post'
 
 export default async function MainBlogList() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations()])

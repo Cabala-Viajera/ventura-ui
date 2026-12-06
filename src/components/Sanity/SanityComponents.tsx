@@ -1,4 +1,4 @@
-import { builder } from '@/app/_utils/sanity'
+import { builder } from '@/utils/sanity'
 import Image from 'next/image'
 
 export const PortableTextImage = ({

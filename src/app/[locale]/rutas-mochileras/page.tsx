@@ -1,7 +1,7 @@
 import {
   TravelPlaceholder,
   travelPlaceholderMetadata,
-} from '../_components/TravelPlaceholder'
+} from '@/components/TravelPlaceholder'
 
 export function generateMetadata() {
   return travelPlaceholderMetadata('backpackingRoutes')

@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { sanityClient } from '@utils/sanityClient'
-import { SITE_URL } from './_utils/constants'
+import { SITE_URL } from '@/utils/constants'
 import { postAlternates, translationsProjection } from '@/i18n/content'
 import { postPath, staticPath } from '@/i18n/content-paths'
-import type { Post } from './_models/Post'
+import type { Post } from '@/models/Post'
 import type { Locale } from '@/i18n/routing'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

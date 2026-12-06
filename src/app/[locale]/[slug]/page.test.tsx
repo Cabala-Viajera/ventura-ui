@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import type { Post } from '../../_models/Post'
-import { SITE_URL } from '../../_utils/constants'
+import type { Post } from '@/models/Post'
+import { SITE_URL } from '@/utils/constants'
 import PostPage from './page'
 import { getLocale } from 'next-intl/server'
 
@@ -17,7 +17,7 @@ vi.mock('@components', () => ({
   ShareButtons: () => null,
 }))
 
-vi.mock('../../_components/Sanity/SanityComponents', () => ({
+vi.mock('@/components/Sanity/SanityComponents', () => ({
   PortableTextImage: () => null,
 }))
 

@@ -2,8 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { postPath } from '@/i18n/content'
-import type { Post } from '@/app/_models/Post'
-import { getHomePosts } from '@/app/_utils/homePosts'
+import type { Post } from '@/models/Post'
+import { getHomePosts } from '@/utils/homePosts'
 
 export default async function HomeHero() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations()])

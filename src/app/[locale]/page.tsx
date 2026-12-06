@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { AboutMe, MainBlogList } from '@components'
-import HomeHero from '@/app/_components/HomeHero/HomeHero'
+import HomeHero from '@/components/HomeHero/HomeHero'
 import { MainBlogListSkeleton } from '@skeletons'
 
 export default async function Page() {
