@@ -3,16 +3,15 @@ import { render, screen } from '@testing-library/react'
 import Page from './page'
 
 vi.mock('@components', async () => ({
-  Hero: ({ title }: { title: string }) => <h1>{title}</h1>,
   MainBlogList: () => <div data-testid='main-blog-list' />,
   AboutMe: () => null,
 }))
 
-vi.mock('@/app/_components/MainBlogList', () => ({
-  MainBlogList: () => <div data-testid='main-blog-list' />,
+vi.mock('@/app/_components/HomeHero/HomeHero', () => ({
+  default: () => <h1>Featured article</h1>,
 }))
 
-test('Page renders Hero with correct title', async () => {
+test('Page renders the featured hero', async () => {
   render(await Page())
-  expect(screen.getByText('Descubre tu próxima aventura')).toBeDefined()
+  expect(screen.getByText('Featured article')).toBeDefined()
 })
