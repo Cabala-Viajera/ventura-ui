@@ -133,7 +133,7 @@ const PostPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
             <span className='text-xl lg:text-3xl'>{t('home')}</span>
           </Link>
         </div>
-        <article className='w-full min-w-0 [overflow-wrap:anywhere]'>
+        <article className='w-full min-w-0 wrap-anywhere'>
           <h1>{post.title}</h1>
           <ShareButtons
             title={post.title}

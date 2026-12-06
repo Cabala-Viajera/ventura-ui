@@ -13,7 +13,7 @@ const Hero = (props: HeroProps) => {
   return (
     <section className='w-full border-b-4 border-primary'>
       <div
-        className={`relative w-full h-[300px] lg:h-[650px] aspect-video`}
+        className={`relative w-full h-75 lg:h-162.5 aspect-video`}
         style={{
           height:
             props.imgHeight !== undefined ? `${props.imgHeight}px` : undefined,

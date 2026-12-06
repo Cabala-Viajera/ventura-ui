@@ -18,7 +18,7 @@ const MainBlogListSkeleton = ({
               key={index}
               className='overflow-hidden rounded-md border border-outline-variant bg-surface-container-lowest'
             >
-              <div className='aspect-[3/2] animate-pulse bg-surface-container' />
+              <div className='aspect-3/2 animate-pulse bg-surface-container' />
               <div className='space-y-gutter-md p-gutter-lg'>
                 <div className='h-6 w-3/4 animate-pulse rounded bg-surface-container' />
                 <div className='h-12 animate-pulse rounded bg-surface-container' />
@@ -34,7 +34,7 @@ const MainBlogListSkeleton = ({
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className='w-full max-w-[350px] h-[250px] bg-orange-100 animate-pulse rounded-2xl'
+          className='w-full max-w-87.5 h-62.5 bg-orange-100 animate-pulse rounded-2xl'
         ></div>
       ))}
     </div>

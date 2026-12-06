@@ -34,7 +34,7 @@ export default async function MainBlogList() {
               const validDate = date && !Number.isNaN(date.getTime())
               const content = (
                 <>
-                  <div className='relative aspect-[3/2] w-full overflow-hidden bg-surface-container'>
+                  <div className='relative aspect-3/2 w-full overflow-hidden bg-surface-container'>
                     <Image
                       src={
                         post.imgUrl?.asset?.url || '/assets/post/corea_post.jpg'
@@ -108,7 +108,7 @@ export default async function MainBlogList() {
               alt={t('noPosts')}
               width={400}
               height={400}
-              className='h-auto w-full max-w-[400px]'
+              className='h-auto w-full max-w-100'
             />
             <p className='font-serif text-headline-md text-on-surface'>
               {t('empty')}

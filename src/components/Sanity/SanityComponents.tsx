@@ -34,7 +34,7 @@ export const PortableTextImage = ({
             : '(max-width: 700px) 100vw, 700px'
         }
         className={`w-full h-auto rounded-lg mx-auto shadow-lg ${
-          isPortrait ? 'max-w-[500px]' : 'max-w-[700px]'
+          isPortrait ? 'max-w-125' : 'max-w-175'
         }`}
       />
     </div>

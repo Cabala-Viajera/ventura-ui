@@ -106,7 +106,7 @@ const Header = () => {
                   alt=''
                   width={90}
                   height={90}
-                  className='absolute top-1/2 left-1/2 size-[250%] max-w-none -translate-x-[36%] -translate-y-1/2'
+                  className='absolute top-1/2 left-1/2 size-[250%] max-w-none translate-x-[-36%] -translate-y-1/2'
                 />
               </span>
             </Link>

@@ -8,13 +8,14 @@
     "start": "next start",
     "lint": "eslint",
     "lint:tailwind": "tailwind-lint --config src/app/globals.css 'src/**/*.{js,jsx,ts,tsx}'",
+    "lint:tailwind:fix": "npm run lint:tailwind -- --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
     "prepare": "husky",
     "pre-commit": "lint-staged",
-    "pre-push": "npm run lint && npm run format:check"
+    "pre-push": "npm run lint && npm run format:check && npm run lint:tailwind"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.2.0",
