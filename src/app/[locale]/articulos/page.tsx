@@ -119,7 +119,7 @@ const ArticlesPage = async ({
 
   return (
     <>
-      <section className='mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-20'>
+      <section className='mx-auto w-full max-w-350 px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-20'>
         <h1 className='mb-6 sm:mb-8 text-3xl sm:text-4xl font-bold'>
           {t('allArticles')}
         </h1>
@@ -133,7 +133,7 @@ const ArticlesPage = async ({
                 <Link
                   key={post._id}
                   href={postPath(locale, post.slug.current)}
-                  className='w-full max-w-[350px] min-w-0'
+                  className='w-full max-w-87.5 min-w-0'
                 >
                   <Card
                     title={post.title}
@@ -157,7 +157,7 @@ const ArticlesPage = async ({
                 alt={t('noPosts')}
                 width={400}
                 height={400}
-                className='w-full max-w-[400px] h-auto'
+                className='w-full max-w-100 h-auto'
               />
               <p className='text-3xl sm:text-4xl font-bold text-center'>
                 {t('empty')}

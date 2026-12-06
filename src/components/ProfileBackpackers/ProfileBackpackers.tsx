@@ -18,7 +18,7 @@ const ProfileBackpackers: FC<ProfileBackpackersProps> = ({
   return (
     <div className='w-full xl:w-1/3'>
       <h2 className='my-10 text-4xl font-bold'>{title}</h2>
-      <div className='w-[350px] relative h-[500px]'>
+      <div className='w-87.5 relative h-125'>
         <Image
           fill
           priority={false}
@@ -28,7 +28,7 @@ const ProfileBackpackers: FC<ProfileBackpackersProps> = ({
           sizes='(max-width: 500px) 100vw, 350px'
         />
       </div>
-      <div className='w-[350px] mt-5 text-center'>
+      <div className='w-87.5 mt-5 text-center'>
         <Link
           href='#'
           className='mt-4 text-secondary font-bold  cursor-pointer underline text-xl hover:opacity-80 transition-opacity'

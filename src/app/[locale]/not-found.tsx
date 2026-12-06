@@ -12,7 +12,7 @@ export default function NotFound() {
         width={400}
         height={300}
       />
-      <div className='w-[400px] text-center flex flex-col gap-4'>
+      <div className='w-100 text-center flex flex-col gap-4'>
         <h2 className='text-4xl font-bold'>{t('notFound')}</h2>
         <Link href='/'>
           <p className='text-secondary font-bold text-xl underline'>
