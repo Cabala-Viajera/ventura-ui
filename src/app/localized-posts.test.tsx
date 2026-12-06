@@ -43,7 +43,9 @@ describe.each(['es', 'en'] as const)('%s published posts', locale => {
         slug: { current: 'independent' },
       }
       fetch.mockResolvedValue(
-        page === 'home' ? [post] : { posts: [post], total: 1 }
+        page === 'home'
+          ? [{ ...post, _id: 'featured' }, post]
+          : { posts: [post], total: 1 }
       )
       const ui =
         page === 'home'
@@ -59,7 +61,9 @@ describe.each(['es', 'en'] as const)('%s published posts', locale => {
         </NextIntlClientProvider>
       )
       expect(
-        screen.getByRole('link', { name: post.title }).getAttribute('href')
+        screen
+          .getByRole('link', { name: new RegExp(post.title) })
+          .getAttribute('href')
       ).toBe(`${locale === 'en' ? '/en' : ''}/independent`)
       const [query, params, options] = fetch.mock.lastCall!
       expect(params.locale).toBe(locale)

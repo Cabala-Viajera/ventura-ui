@@ -22,14 +22,16 @@ describe.each(['es', 'en'] as const)('%s home hero', locale => {
   })
 
   it('renders the latest localized published article', async () => {
-    fetch.mockResolvedValue({
-      _id: 'post',
-      title: 'A new journey',
-      description: 'A travel story',
-      country: 'Mexico',
-      slug: { current: 'journey' },
-      imgUrl: { asset: { url: 'https://cdn.sanity.io/images/test.jpg' } },
-    })
+    fetch.mockResolvedValue([
+      {
+        _id: 'post',
+        title: 'A new journey',
+        description: 'A travel story',
+        country: 'Mexico',
+        slug: { current: 'journey' },
+        imgUrl: { asset: { url: 'https://cdn.sanity.io/images/test.jpg' } },
+      },
+    ])
     render(await HomeHero())
     expect(screen.getByRole('heading', { name: 'A new journey' })).toBeDefined()
     expect(screen.getByText('A travel story')).toBeDefined()
@@ -63,7 +65,7 @@ describe.each(['es', 'en'] as const)('%s home hero', locale => {
         fetch.mockImplementation(() => {
           throw new Error('CMS unavailable')
         })
-      else fetch.mockResolvedValue(null)
+      else fetch.mockResolvedValue([])
       render(await HomeHero())
       fetch.mockReset()
       expect(
@@ -77,11 +79,13 @@ describe.each(['es', 'en'] as const)('%s home hero', locale => {
   )
 
   it('handles an article without an image or slug', async () => {
-    fetch.mockResolvedValue({
-      _id: 'post',
-      title: 'A journey',
-      description: 'Story',
-    })
+    fetch.mockResolvedValue([
+      {
+        _id: 'post',
+        title: 'A journey',
+        description: 'Story',
+      },
+    ])
     render(await HomeHero())
     expect(screen.getByRole('heading', { name: 'A journey' })).toBeDefined()
     expect(screen.getByAltText('').getAttribute('src')).toContain('hero02.webp')

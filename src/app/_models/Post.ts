@@ -11,6 +11,7 @@ export interface Post {
   title: string
   description: string
   country?: string
+  publishedAt?: string
   slug?: { current: string }
   imgUrl?: {
     asset?: {
