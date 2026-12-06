@@ -7,6 +7,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
+    "lint:tailwind": "tailwind-lint --config src/app/globals.css 'src/**/*.{js,jsx,ts,tsx}'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest",
@@ -48,6 +49,7 @@
     "jsdom": "^27.0.0",
     "lint-staged": "^16.1.6",
     "prettier": "3.6.2",
+    "tailwind-lint": "^0.17.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5",
     "vite": "^7.3.7",
@@ -55,6 +57,10 @@
     "vitest": "5.1.0"
   },
   "overrides": {
+    "@tailwindcss/language-service": {
+      "postcss": "^8.5.23",
+      "postcss-selector-parser": "^6.1.5"
+    },
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "react-dom": "19.2.7",
