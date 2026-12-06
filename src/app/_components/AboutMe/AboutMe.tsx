@@ -5,7 +5,10 @@ import { JSX } from 'react'
 export default function AboutMe(): JSX.Element {
   const t = useTranslations()
   return (
-    <div className='mx-auto my-12 md:my-20 w-full max-w-[1400px] px-4 sm:px-6 lg:px-10'>
+    <div
+      id='about-writer'
+      className='mx-auto my-12 md:my-20 w-full max-w-[1400px] px-4 sm:px-6 lg:px-10'
+    >
       <h2 className='my-6 md:my-10 text-2xl sm:text-4xl font-bold text-center lg:text-start'>
         {t('about')}
       </h2>

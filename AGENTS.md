@@ -69,6 +69,8 @@ src/app/
 
 Use [DESIGN.md](./DESIGN.md) as the source of truth for visual and content decisions. Read the relevant sections before changing a page or component, including its component reference when available.
 
+Before visual work, also check the [Figma reference index](./design/references/README.md) for the relevant page or component. Read its reference notes and inspect the linked frames or local exports when available. Treat references as task-specific visual evidence; if they conflict with `DESIGN.md` or the requested change, follow the resolution guidance in the index.
+
 - Use Tailwind CSS v4 utilities backed by the shared tokens in `src/app/globals.css`. Reuse those tokens for colors, typography, spacing, corner radii, and motion.
 - Pair semantic colors with their matching foregrounds, such as `bg-primary` with `text-on-primary`. Check changes in both light and dark modes using the header theme toggle. Light mode is the default.
 - Use Crimson Pro for editorial headings, Recursive for body text, navigation, and controls, and Spline Sans Mono with tabular numerals for dates and trail metadata. The locale layout loads all three through `next/font`.
