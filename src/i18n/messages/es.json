@@ -127,5 +127,9 @@
   "lastUpdated": "Última actualización:",
   "onThisPage": "En esta página",
   "privacyContents": "Contenido del aviso de privacidad",
-  "returnHome": "← Volver al inicio"
+  "returnHome": "← Volver al inicio",
+  "footerFeatured": "Destacado",
+  "footerAbout": "Sobre el autor",
+  "footerNavigation": "Navegación del pie de página",
+  "newsletterPrivacy": "Al suscribirte, consulta nuestro"
 }
