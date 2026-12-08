@@ -6,13 +6,18 @@ import { Link } from '@/i18n/navigation'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useId, useRef, useState } from 'react'
+import { featureFlags } from '@/utils/featureFlags'
 import { LanguageSwitcher } from '../LanguageSwitcher/LanguageSwitcher'
 import { ThemeToggle } from './ThemeToggle'
 
 const destinations = [
-  { href: '/articulos', label: 'guides' },
-  { href: '/rutas-mochileras', label: 'backpackingRoutes' },
-  { href: '/mis-viajes', label: 'myTrips' },
+  { href: '/articulos', label: 'guides', enabled: () => true },
+  {
+    href: '/rutas-mochileras',
+    label: 'backpackingRoutes',
+    enabled: featureFlags.backpackingRoutes,
+  },
+  { href: '/mis-viajes', label: 'myTrips', enabled: featureFlags.myTrips },
 ] as const
 
 const focusOutline =
@@ -77,48 +82,54 @@ const Header = () => {
         >
           <nav aria-label={t('navigation')}>
             <ul className='flex flex-col lg:flex-row lg:items-center lg:gap-gutter-lg'>
-              {destinations.map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onNavigate={closeMenu}
-                    className={`flex min-h-11 items-center rounded-sm px-gutter-sm text-label-lg text-on-surface-variant transition-colors hover:text-secondary lg:whitespace-nowrap lg:px-0 ${focusOutline}`}
-                  >
-                    {t(label)}
-                  </Link>
-                </li>
-              ))}
+              {destinations
+                .filter(({ enabled }) => enabled())
+                .map(({ href, label }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      onNavigate={closeMenu}
+                      className={`flex min-h-11 items-center rounded-sm px-gutter-sm text-label-lg text-on-surface-variant transition-colors hover:text-secondary lg:whitespace-nowrap lg:px-0 ${focusOutline}`}
+                    >
+                      {t(label)}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </nav>
 
           <div className='flex flex-wrap items-center gap-gutter-sm lg:flex-nowrap'>
             <LanguageSwitcher onNavigate={closeMenu} />
             <ThemeToggle />
-            <Link
-              href='/mis-viajes'
-              aria-label={t('myTrips')}
-              onNavigate={closeMenu}
-              className={`group inline-flex size-11 items-center justify-center rounded-full ${focusOutline}`}
-            >
-              <span className='relative size-9 overflow-hidden rounded-full border border-outline-variant transition-colors group-hover:border-primary'>
-                <Image
-                  src='/defaultProfile.webp'
-                  alt=''
-                  width={90}
-                  height={90}
-                  className='absolute top-1/2 left-1/2 size-[250%] max-w-none translate-x-[-36%] -translate-y-1/2'
-                />
-              </span>
-            </Link>
-            <div className='w-full lg:w-auto'>
+            {featureFlags.myTrips() && (
               <Link
-                href='/planificar-viaje'
+                href='/mis-viajes'
+                aria-label={t('myTrips')}
                 onNavigate={closeMenu}
-                className={`inline-flex min-h-11 w-44 items-center justify-center rounded-full bg-primary px-gutter-md text-center text-label-lg text-on-primary transition-colors hover:bg-primary-container hover:text-on-primary-container sm:px-gutter-lg lg:w-auto lg:whitespace-nowrap ${focusOutline}`}
+                className={`group inline-flex size-11 items-center justify-center rounded-full ${focusOutline}`}
               >
-                {t('planTrip')}
+                <span className='relative size-9 overflow-hidden rounded-full border border-outline-variant transition-colors group-hover:border-primary'>
+                  <Image
+                    src='/defaultProfile.webp'
+                    alt=''
+                    width={90}
+                    height={90}
+                    className='absolute top-1/2 left-1/2 size-[250%] max-w-none translate-x-[-36%] -translate-y-1/2'
+                  />
+                </span>
               </Link>
-            </div>
+            )}
+            {featureFlags.planTrip() && (
+              <div className='w-full lg:w-auto'>
+                <Link
+                  href='/planificar-viaje'
+                  onNavigate={closeMenu}
+                  className={`inline-flex min-h-11 w-44 items-center justify-center rounded-full bg-primary px-gutter-md text-center text-label-lg text-on-primary transition-colors hover:bg-primary-container hover:text-on-primary-container sm:px-gutter-lg lg:w-auto lg:whitespace-nowrap ${focusOutline}`}
+                >
+                  {t('planTrip')}
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>
