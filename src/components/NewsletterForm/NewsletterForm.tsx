@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl'
 import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCheck, faEnvelope } from '@fortawesome/free-solid-svg-icons'
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
+import { Link } from '@/i18n/navigation'
 import { NotificationToast, type ToastNotification } from '../NotificationToast'
 
 export default function NewsletterForm() {
@@ -63,64 +64,79 @@ export default function NewsletterForm() {
   }
 
   return (
-    <section aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`} className='text-lg font-bold leading-7'>
-        {t('newsletterTitle')}
-      </h2>
-      <p id={`${id}-description`} className='mt-3 text-sm leading-7'>
-        {t('newsletterDescription')}
-      </p>
-      <form onSubmit={handleSubmit} className='mt-5' aria-busy={pending}>
+    <section
+      aria-labelledby={`${id}-heading`}
+      className='flex flex-col gap-gutter-md rounded-md border border-outline-variant bg-surface-container-low p-gutter-lg text-on-surface'
+    >
+      <div className='flex flex-col gap-gutter-xs'>
+        <span className='font-mono text-mono-sm text-secondary uppercase'>
+          {t('newsletterTitle')}
+        </span>
+        <h2 id={`${id}-heading`} className='font-serif text-headline-sm'>
+          {t('newsletterDescription')}
+        </h2>
+      </div>
+      <form
+        onSubmit={handleSubmit}
+        className='flex flex-col gap-gutter-sm sm:flex-row'
+        aria-busy={pending}
+      >
         <label htmlFor={`${id}-email`} className='sr-only'>
           {t('email')}
         </label>
-        <div className='flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row'>
-          <div className='relative min-w-0 flex-1'>
-            <FontAwesomeIcon
-              icon={faEnvelope}
-              aria-hidden='true'
-              className='pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-secondary'
-            />
-            <input
-              id={`${id}-email`}
-              name='email'
-              type='email'
-              autoComplete='email'
-              required
-              maxLength={254}
-              value={email}
-              onChange={event => setEmail(event.target.value)}
-              disabled={pending}
-              aria-describedby={`${id}-description`}
-              placeholder={t('emailPlaceholder')}
-              className='min-h-12 w-full min-w-0 rounded-xl bg-surface-container-lowest py-3 pr-3 pl-11 text-sm text-on-surface placeholder:text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary disabled:opacity-70'
-            />
-          </div>
-          <button
-            ref={submitButtonRef}
-            type='submit'
-            disabled={pending}
-            className='min-h-12 shrink-0 cursor-pointer rounded-xl bg-on-primary px-6 py-3 text-sm font-bold text-primary shadow-md transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary motion-reduce:transition-none disabled:cursor-wait disabled:opacity-70'
-          >
-            {pending ? t('subscribing') : t('subscribe')}
-            {!pending && (
-              <span aria-hidden='true' className='ml-2'>
-                →
-              </span>
-            )}
-          </button>
-        </div>
-      </form>
-      <p className='mt-3 text-xs leading-6'>
-        {t('rejoin')}{' '}
-        <a
-          href='mailto:admin@cabalaviajera.com'
-          className='rounded-sm underline underline-offset-4 hover:text-on-primary/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary'
+        <input
+          id={`${id}-email`}
+          name='email'
+          type='email'
+          autoComplete='email'
+          required
+          maxLength={254}
+          value={email}
+          onChange={event => setEmail(event.target.value)}
+          disabled={pending}
+          aria-describedby={`${id}-description`}
+          placeholder={t('emailPlaceholder')}
+          className='min-h-11 min-w-0 flex-1 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-lg py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-70'
+        />
+        <button
+          ref={submitButtonRef}
+          type='submit'
+          disabled={pending}
+          className='inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-gutter-xs rounded-full bg-primary px-gutter-lg py-2.5 text-label-lg text-on-primary transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none disabled:cursor-wait disabled:opacity-70'
         >
-          admin@cabalaviajera.com
-        </a>
-        .
-      </p>
+          <FontAwesomeIcon
+            icon={faEnvelope}
+            aria-hidden='true'
+            className='size-4'
+          />
+          {pending ? t('subscribing') : t('subscribe')}
+        </button>
+      </form>
+      <div
+        id={`${id}-description`}
+        className='text-body-sm text-on-surface-variant'
+      >
+        <p>
+          {t('newsletterPrivacy')}{' '}
+          <Link
+            href='/privacidad'
+            className='rounded-sm text-secondary underline underline-offset-4 hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+          >
+            {t('privacy')}
+          </Link>
+          .
+        </p>
+        <p className='mt-gutter-sm'>
+          {t('rejoin')}{' '}
+          <a
+            href='mailto:admin@cabalaviajera.com'
+            className='rounded-sm text-secondary underline underline-offset-4 hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+          >
+            admin@cabalaviajera.com
+          </a>
+          .
+        </p>
+      </div>
       <NotificationToast
         notification={notification}
         onDismiss={() => {
@@ -128,21 +144,6 @@ export default function NewsletterForm() {
           submitButtonRef.current?.focus({ preventScroll: true })
         }}
       />
-      <ul
-        className='mt-4 flex flex-wrap gap-x-4 gap-y-3 text-xs'
-        aria-label={t('benefits')}
-      >
-        {[t('guides'), t('inspiration')].map(benefit => (
-          <li key={benefit} className='flex items-center gap-1.5'>
-            <FontAwesomeIcon
-              icon={faCheck}
-              aria-hidden='true'
-              className='size-3'
-            />
-            {benefit}
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

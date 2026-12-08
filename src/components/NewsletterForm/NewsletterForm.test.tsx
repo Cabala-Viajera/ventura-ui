@@ -8,6 +8,14 @@ import {
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import NewsletterForm from './NewsletterForm'
 
+vi.mock('@/i18n/navigation', () => ({
+  Link: ({ href, children, ...props }: React.ComponentProps<'a'>) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}))
+
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
@@ -17,6 +25,11 @@ describe('NewsletterForm', () => {
   it('directs previously unsubscribed readers to support', () => {
     render(<NewsletterForm />)
 
+    expect(
+      screen
+        .getByRole('link', { name: 'Aviso de privacidad' })
+        .getAttribute('href')
+    ).toBe('/privacidad')
     expect(
       screen.getByText(/Si cancelaste tu suscripción y quieres volver/)
     ).toBeDefined()

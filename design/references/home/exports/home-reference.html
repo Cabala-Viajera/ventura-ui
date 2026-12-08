@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wayfarer Ledger — Budget City Backpackers Blog</title>
+  <title>Wayfarer Ledger — Blog de Viajes Urbanos para Mochileros</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -149,39 +149,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Top Navigation -->
     <header class="border-b border-light-outline-variant bg-light-surface">
       <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="#top" class="flex items-center gap-gutter-sm text-light-on-surface hover:text-light-secondary transition-colors duration-state-change ease-state-change shrink-0">
+        <a href="#top" class="flex items-center gap-gutter-sm text-light-on-surface hover:text-light-secondary transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[24px] text-light-secondary" aria-hidden="true">luggage</span>
           <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">Wayfarer Ledger</span>
         </a>
 
-        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
-          <a href="#top" id="nav-dispatches" class="font-body text-label-lg text-light-on-surface border-b-2 border-light-primary pb-0.5" data-design-text-token="label-lg">Dispatches</a>
-          <a href="../article-detail/ArticleDetail.html" id="nav-featured" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Featured Story</a>
-          <a href="../trip-map/TripMapItinerary.html" id="nav-map" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Trip Map</a>
-          <a href="../trip-planner/ItineraryPlanner.html" id="nav-plan" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Plan Trip</a>
-          <a href="../profile/ProfileSavedBlogs.html" id="nav-profile" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Saved Profile</a>
+        <nav aria-label="Principal" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#top" class="font-body text-label-lg text-light-on-surface border-b-2 border-light-primary pb-0.5" data-design-text-token="label-lg">Crónicas</a>
+          <a href="../article-detail/ArticleDetail.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Artículo destacado</a>
+          <a href="../trip-map/TripMapItinerary.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Mapa de ruta</a>
+          <a href="../trip-planner/ItineraryPlanner.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Planificar viaje</a>
+          <a href="../profile/ProfileSavedBlogs.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Perfil guardado</a>
         </nav>
 
-        <div class="flex items-center gap-gutter-sm shrink-0">
-          <!-- Language Switch (EN / ES) -->
-          <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Language switch">
-            <button type="button" id="lang-en" class="lang-btn px-2 py-1 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm transition-colors duration-state-change" aria-pressed="true">EN</button>
-            <button type="button" id="lang-es" class="lang-btn px-2 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm transition-colors duration-state-change" aria-pressed="false">ES</button>
-          </div>
-
-          <!-- Dark Mode Switch -->
-          <button type="button" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low flex items-center justify-center transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
-          </button>
-
-          <!-- Profile Picture -->
-          <a href="../profile/ProfileSavedBlogs.html" aria-label="Sofia Lindqvist saved profile" class="w-9 h-9 rounded-full overflow-hidden border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSywYodo-beI9yKSqnWhd0sKoMBMGO4LEwybe2P_5qWC3W4eK0uLr35fIfl0QEKq2Qr5AToSv94QTnxrU7YGHJAUduNEHAZ_mIcq8O9DeuQCsc_mmfLyt1zQIJfRhCoAaOpow84fgwuveJhvA5f517TdL0JDy7xbsYMoJAZZvDW3wwYyFPF08Rttxzw-mNjnQajUz1whbouW0O0-22Pjg2jWgglcS2DuG71bsgYQ0DgAxWyAtaRx6VZm7O2A" alt="Sofia Lindqvist profile picture" class="w-full h-full object-cover">
-          </a>
-
+        <div class="flex items-center gap-gutter-sm">
           <!-- COMPONENT: button-primary -->
-          <a href="../trip-planner/ItineraryPlanner.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-            <span id="cta-plan" data-design-text-token="label-lg">Plan trip</span>
+          <a href="../trip-planner/ItineraryPlanner.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Planificar</span>
           </a>
         </div>
       </div>
@@ -197,42 +181,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm uppercase">
-                  <span data-design-text-token="mono-sm">City Dispatch</span>
+                  <span data-design-text-token="mono-sm">Crónica Urbana</span>
                 </span>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Under €35 / day</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Menos de 35 € / día</span>
               </div>
 
               <!-- COMPONENT: typography-display -->
               <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-                Forty-eight hours in Lisbon with a carry-on and €35 a day
+                Cuarenta y ocho horas en Lisboa con equipaje de mano y 35 € al día
               </h1>
 
               <!-- COMPONENT: typography-body -->
               <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-                Practical city guides for budget backpackers—covering cheap metro passes, €16 hostel rooftops, neighborhood street markets, and living out of a single 35-liter pack.
+                Guías urbanas prácticas para mochileros con presupuesto ajustado: abonos de metro económicos, azoteas de hostales por 16 €, mercados callejeros y cómo viajar con una sola mochila de 35 litros.
               </p>
 
               <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
                 <!-- COMPONENT: button-with-icon -->
                 <a href="../article-detail/ArticleDetail.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
-                  <span data-design-text-token="label-lg">Read Lisbon guide</span>
+                  <span data-design-text-token="label-lg">Leer guía de Lisboa</span>
                 </a>
 
                 <!-- COMPONENT: button-secondary -->
                 <a href="#about-writer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-                  <span data-design-text-token="label-lg">Meet the writer</span>
+                  <span data-design-text-token="label-lg">Conocer al autor</span>
                 </a>
               </div>
             </div>
 
             <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
               <figure class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrW8RAc4DIs9L4woOtIHffuDzHWWwN7PEBX-37moUTbW9-zIMRen_tnik3Vm99thJY6euqi_TJ3cDfot7pgytAweFTgVYq_nEgTRnc1QMbaPr1uFXUykX7kHrdq0c9T5XR3ythd3BebUhPTzdZbkqesJWaieXL25Um6ZQIOXMsi0DGZ-87o50M5fO9uDj0zm37tSHiIS9LmhociDEAKdNZGZrhpNUFJ5_c1CUDNIyH_5LLf4FAcPOD68W46g" alt="Solo backpacker with a carry-on pack walking down a sunlit Lisbon street with a yellow tram" class="w-full aspect-[16/9] object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8zb7TOQB-e4CqwnGyKaEcXq05X25n62NDSe7O1Bj4u9rDBrTcjSsmyoLswKlyY2rC5jfhkc4xOL0kET_qzWsqbbGG7JuqtyQlTVSDgBZHkYcg6Lf0Ll-NlSHJL-yLxyeautCUYfn2qhiHRuzutw17ctCECYX3e54BIKUB47CD0ohv63yM-057mb3Tl7nv4t223UUEVviClUzXr1s5NV2nawE8Wftp43LC-yubABdt8tjLrOruJY-VCX6eyw" alt="Mochilero con equipaje de mano caminando por una calle soleada de Lisboa junto al tranvía amarillo" class="w-full aspect-[16/9] object-cover">
               </figure>
               <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant">
-                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Alfama &amp; Graça, Lisbon — Tram 28 &amp; Hostel Rooftops</span>
-                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">7 min read</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Alfama y Graça, Lisboa — Tranvía 28 y Azoteas</span>
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">7 min de lectura</span>
               </div>
             </div>
 
@@ -246,11 +230,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
-              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">City Archive</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Latest articles</h2>
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Archivo Urbano</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Últimos artículos</h2>
             </div>
             <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
-              Six recent budget city guides, hostel reviews, and carry-on packing notes from around the world.
+              Seis guías urbanas recientes con presupuesto mochilero, reseñas de hostales y apuntes para viajar solo con equipaje de mano.
             </p>
           </div>
 
@@ -260,24 +244,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: card-interactive -->
             <a href="../article-detail/ArticleDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <div class="aspect-[3/2] w-full overflow-hidden bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYbPt8o6nH4qnby0cZ_8Y4z5DwTk8_VtGdcjMkUjNXWAOs4BBmrZSVDdQ14kTV73IkxBjlD5uSu7iApkIU2_HOoVexkLKab4qhI62LV4c-tvEJY1qjDb8DUcDG8ekf8fkEUBbZpk1EhzxvMcr5J86eJDaM29uPwNUbmrnLNhFRDUT2LzJf2hAWKM-A_3n-asocYXt0yaopQnvY7hQPLrW_EfVWwGxMp-CH3k2YdcMx8_5hkVXsM7rjElw" alt="Sunlit Lisbon hostel rooftop terrace overlooking terracotta roofs" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwLETSeMB1Im0qvdis8FuIg4LnKXEWpOoqSanh0iY2Ie9-LbLdM9ybyxUge8l1IqVvagXjVZypC94gP7jOkOM1I6X0sbcJ7TiyS_9gQTclOnQuK4Sc22VANfw2urwcmIcpldA31Vj0k5dymwxnFzAPik-fS6oU21g5525XOF7QhfrsZcJXBIaz_5p-Ro35GicCKEm71McfVs6ljbb_gPqo9SKw5Q9euIGh-Ffm6NbGJq8jJref5N1QSI8" alt="Terraza soleada de un hostal en Lisboa con vistas a los tejados de terracota" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
               </div>
               <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
                   <header class="flex flex-col gap-gutter-xs">
-                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Lisbon • $38/day</span>
+                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Lisboa • 38 $/día</span>
                     <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-secondary transition-colors duration-state-change text-balance" data-design-text-token="headline-sm">
-                      The best €16 hostel rooftops in Alfama and Bairro Alto
+                      Las mejores azoteas de hostales por 16 € en Alfama y Bairro Alto
                     </h3>
                   </header>
                   <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                    Where to find clean dorms with communal kitchens, €8 tasca lunches, and 24-hour tram passes that save your legs.
+                    Dónde encontrar dormitorios limpios con cocina compartida, menús de tasca por 8 € y bonos de tranvía de 24 horas.
                   </p>
                 </div>
                 <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 12, 2026</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12 nov 2026</span>
                   <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary" data-design-text-token="label-lg">
-                    Read story
+                    Leer historia
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                   </span>
                 </div>
@@ -288,24 +272,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: card-interactive -->
             <a href="../article-detail/ArticleDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <div class="aspect-[3/2] w-full overflow-hidden bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3tBWIOVVSKE0wPdeGX98sHBNDIRtBGhXbLa7PGcBaQ8vnDEZckjzueM7niieqQlGjqY6-KwKgBaN8YGmM0WZNfqXt-PcFjCftb1L79L1BjCHJGRE3n0Y7NYoQIOcBqe_qkIISrvmQSMrUyYR_qTRy2AUCpMm8spXjS6ZCEztWz8apj0pl2zQ-tgHFkQiimTfBcP2bMDrvdj2DYOTcLJS3PZ6MfdJoKDK2bIcMR2cvvr2j47AN7PhG2Q" alt="Narrow Tokyo backstreet yokocho alley at dusk with glowing paper lanterns" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcDrUaUQqeWSwPQEWxHUQxfU7eHMfKZiMXVhFCDFHP1PU2BDmUkgnFTzFf0lXXWk67raiRdz6hr4yfmTzEC1EyxCpKh0IzDJwjLGIXML_0ZaGt2SVdH6Go0wUNUsK8jtUjLkYBMmEyg_j8tnpoGH5Q7n8upIONy8H-BsX7EVLdr_3LKI9_CatAzCDID2_bHPSAHM0NB6pkUmpvGi0nekTSKlSFQ8GNkxdd1ojcRV0dLGVxz323IPCbhQ" alt="Estrecho callejón yokocho en Tokio al anochecer con farolillos de papel" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
               </div>
               <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
                   <header class="flex flex-col gap-gutter-xs">
-                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Tokyo • $45/day</span>
+                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Tokio • 45 $/día</span>
                     <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-secondary transition-colors duration-state-change text-balance" data-design-text-token="headline-sm">
-                      Capsule stays and ¥900 late-night ramen alleys in Shinjuku
+                      Hoteles cápsula y callejones de ramen a 900 ¥ en Shinjuku
                     </h3>
                   </header>
                   <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                    How to stretch a tight budget in Tokyo using 72-hour subway passes, konbini breakfasts, and spotless pod hostels.
+                    Cómo estirar un presupuesto ajustado en Tokio con pases de metro de 72 horas, desayunos de konbini y cápsulas impecables.
                   </p>
                 </div>
                 <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Oct 29, 2026</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">29 oct 2026</span>
                   <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary" data-design-text-token="label-lg">
-                    Read story
+                    Leer historia
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                   </span>
                 </div>
@@ -316,24 +300,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: card-interactive -->
             <a href="../article-detail/ArticleDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <div class="aspect-[3/2] w-full overflow-hidden bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3sGw2MZa_yOzrwIR_B-E1AcAmp8AD___zk4yrF6-XBj_vnSMx5heayzh8cnax4h6IVoBrnxK5Ekva3ggtXkLJaBA8N8A-e8zxhQitWsTdVhENm8uDzgSzbSI-G0jXh4swC8F1Zh_IfdbaOGByENyveXSEJSpEsmA_ktPDMhRcCe6EIT_RqIDFlilRL4Bi90LVfjxpNsI2lsnaEAqEQ85TwRLYHhc_gEUwjvw6r8r6_O-xaNrNT_CF8TE" alt="Vibrant Mexico City neighborhood street market in warm morning light" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAC6CVYFaVkXtocS7UDplv3ER_v4HMj-yc3tGw1PQRLmItrHbLAhE84nQU8JX8VUKsiJrkbwgp_j3_b_yzzKhS5CgsRx65EckUv6V0Z7whQ6HE_FeC5BW4KgwHyI_5ARG7eoRYEkYMfNTVfTpJc_i52LXUM_j5GLMgbmStD97AEqIC0UplmNY4S7koA0WS9Kyw8sA2ErUmXU3e0mO-hzwpcUwjEeFRWcJ3Sa8JxVMjznobXX4LlfNoVqFU" alt="Vibrante mercado callejero en Ciudad de México bajo la luz cálida de la mañana" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
               </div>
               <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
                   <header class="flex flex-col gap-gutter-xs">
-                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Mexico City • $28/day</span>
+                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Ciudad de México • 28 $/día</span>
                     <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-secondary transition-colors duration-state-change text-balance" data-design-text-token="headline-sm">
-                      Eating through Roma and Condesa markets on $12 a day
+                      Comer por los mercados de Roma y Condesa con 12 $ al día
                     </h3>
                   </header>
                   <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                    Morning tamales, free museum Sundays, and the best Metrobus routes linking Coyoacán to Centro Histórico.
+                    Tamales mañaneros, domingos de museos gratuitos y las mejores rutas de Metrobús de Coyoacán al Centro Histórico.
                   </p>
                 </div>
                 <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Oct 14, 2026</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14 oct 2026</span>
                   <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary" data-design-text-token="label-lg">
-                    Read story
+                    Leer historia
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                   </span>
                 </div>
@@ -344,24 +328,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: card-interactive -->
             <a href="../article-detail/ArticleDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <div class="aspect-[3/2] w-full overflow-hidden bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCK8eLQhnYN1KeCKnaLDpCNrFEHQSNrAPDxdtIoCBUo3LwdWUVxiu0XtiM8rhbnKfXDj1awhZv1utSdR9YvqIGhJ1ggjaVvPOZBh-ff0i_iZJtXjTSbKxyhsCyR9iPL1iqK3htBl6IwhPsxjzJuooGK3kdCBXEBszbfxMr_sXzMrBtMGhNvOszlK241Qm2fqwHRQ4nn6MxxcBb0r4McV6_1GjJSOrwNAmLUVNN99ir_fGoPwi4Up7zJ1w" alt="Classic red tram gliding through a quiet cobblestone street in Prague at sunrise" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCk30H2az-cYma1UoHE8OF_st4Z4nftfvbBs0OWUpwv6XLGj3KZwt62WLzJvVLgZHQX3X2gvDUFjyTkqrB6y3HhDD1fgV-tx3FRlF4tQezs2tXYEiV1OMWjp5N7MKw74MJk38suH61DCUR4H9H_troPFnwnWH9-WxouQnDs9ua_QREeERQcuSAFG0ImRp5peD53a_g11J6jszv-lLu_kC_NO6Xn2QF9H7mX5C77AThD9DAnMjGHyU9aWg" alt="Tranvía rojo clásico recorriendo una calle adoquinada tranquila en Praga al amanecer" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
               </div>
               <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
                   <header class="flex flex-col gap-gutter-xs">
-                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Prague • $34/day</span>
+                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Praga • 34 $/día</span>
                     <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-secondary transition-colors duration-state-change text-balance" data-design-text-token="headline-sm">
-                      Riding the 24-hour tram pass across Prague&#39;s quietest quarters
+                      Recorriendo los barrios más tranquilos de Praga con el bono de 24 horas
                     </h3>
                   </header>
                   <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                    Skipping the crowded Charles Bridge for Holešovice bakeries, €14 hostels, and riverside beer gardens in Letná.
+                    Evitar el abarrotado Puente de Carlos para descubrir panaderías en Holešovice, hostales de 14 € y jardines en Letná.
                   </p>
                 </div>
                 <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Sep 27, 2026</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">27 sep 2026</span>
                   <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary" data-design-text-token="label-lg">
-                    Read story
+                    Leer historia
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                   </span>
                 </div>
@@ -372,24 +356,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: card-interactive -->
             <a href="../article-detail/ArticleDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <div class="aspect-[3/2] w-full overflow-hidden bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTonpShORWLrJYEzkly0lAlIbBoaNQiTto7EMXPJVGmCbPeY0D8U023bkA_dNccjwKNSmtWB0cUmpnArJUmIV8_RXEwdk2OXEuIFuBHH7yEjXPDrU48oy7VG4EAr_HoWgy76dituaRKu8mmUNwCqVVrlcemOj3RXV2dGEzN01WvmofzcSJmFoOV1bnt7hzmUulGkh0U_yV2mEKNLdTdJBCVUsjJzxq2UySneESu2xdEaNRqtrbK_tqfPY" alt="Wooden canal boat passing old riverside shophouses in Bangkok" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNAQMzf22TNmpoyi8vJUO5X2XaTUxuzCvS0OSta9j6EsMW5bZcloFUiz-Velt-t2_OdD-73ysycvlX7WUyfRdovZ5jcfMx-w3QrhQ1Obuj10SsbSv7KVvXCVl-JZxXrd6i6IiXWInH12-pl05QL_vCq7JCQXH_SJsJcguIzs6MTT0hVMjXZSx6bdgwk_Aa9Lhz0gPpKUz0BvTwGIdyfBGZ8IemP9Dlso3zoFbrrdMtDEhLyN6PctDWm-w" alt="Barca de madera navegando junto a antiguas casas comerciales en un canal de Bangkok" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
               </div>
               <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
                   <header class="flex flex-col gap-gutter-xs">
-                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Bangkok • $24/day</span>
+                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Bangkok • 24 $/día</span>
                     <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-secondary transition-colors duration-state-change text-balance" data-design-text-token="headline-sm">
-                      Canal boats, street stalls, and $9 guesthouses in Banglamphu
+                      Barcos de canal, puestos callejeros y hostales de 9 $ en Banglamphu
                     </h3>
                   </header>
                   <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                    Navigating the Chao Phraya express ferries for pennies, plus where to sleep quietly two blocks off the main strip.
+                    Moverse en los ferris exprés del Chao Phraya por céntimos y dónde dormir tranquilo a dos calles del bullicio.
                   </p>
                 </div>
                 <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Sep 08, 2026</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08 sep 2026</span>
                   <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary" data-design-text-token="label-lg">
-                    Read story
+                    Leer historia
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                   </span>
                 </div>
@@ -400,24 +384,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: card-interactive -->
             <a href="../article-detail/ArticleDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <div class="aspect-[3/2] w-full overflow-hidden bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxRsw_BHVYkyphSq3mzQ_t__7lqUwV_OgnecbMk_WS5hQHKxmhA1n-OjehQo8g-J_ISqwLdImErJHGrNpYGN9KvMQoXT3EwTKeBWgMOP0ensCGcZvtWzD17tUFPFmbIg4OAxxYySnanooSj8jXGp_sBzHxsxhLNJ05HluHRolFn8fd_demRE7vhFBjugBLOw9wQllytTfAWwHDppCYvMXUFLo3PE0C9d4EnYoztGrEAzhLTTd-sPkH-R7igfI" alt="Overhead view of compact 35L carry-on backpack, passport, metro cards, and notebook" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFZy9XKplQsYlizrzUlc-VH8pvpxSCHTT1GTS-PplHDYlMRrIKWjUNvteGin5Y-zmArgCqeMlGoSqVFiN98t1aWg1NbCOtmJ9s8G5vY1bWQklcQA_-XuqJ2StlsbGfSvas5Lydl17H380rMPjB-r2BfJsQNubjJsaKa4kHhjzXDXk_6PmLJ9gT6wzbqUYHQBM1S8uWIzguxZGNv-t-TsC_DfvXtTtIFW0WcjCTRHjgohC2PTKtR7nzJFz8zoE" alt="Vista cenital de mochila compacta de 35 litros, pasaporte, tarjetas de metro y libreta" class="w-full h-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
               </div>
               <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
                   <header class="flex flex-col gap-gutter-xs">
-                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Packing • Carry-On</span>
+                    <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums" data-design-text-token="mono-sm">Equipaje • Cabina</span>
                     <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-secondary transition-colors duration-state-change text-balance" data-design-text-token="headline-sm">
-                      Everything in my 35L carry-on for six weeks of city hopping
+                      Todo lo que llevo en mi mochila de 35 L para seis semanas de ciudades
                     </h3>
                   </header>
                   <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                    Dodging budget airline baggage fees with quick-dry layers, a universal GaN charger, and a packable daybag.
+                    Evitar recargos de aerolíneas de bajo coste con capas de secado rápido, un cargador GaN universal y mochila plegable.
                   </p>
                 </div>
                 <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Aug 22, 2026</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">22 ago 2026</span>
                   <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary" data-design-text-token="label-lg">
-                    Read story
+                    Leer historia
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                   </span>
                 </div>
@@ -435,40 +419,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="lg:col-span-4">
               <figure class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsgnn4unYWktuYlKNBU92LPkEXYsM-WFiA-q4DKn9jkRjwbUH5tDPjxIJZ1zaBk-vMTdW4NVd9ahRo1gCmb8Q4JN2xSiYpNuZfQ6y3t-wFQhow1NOcL-Z9QHyY-HCzz26j_4zAc01c1a1_Me4110HMrm7w5sQa_1KVxRXZN6Bn9a-mqv0wifxfhHgfbY28d8l0_9n9Fc-jStk5EIPVppHY4SnuKn2QMW4Sej73hi6hozUC3J5CPVmZsVJG0d4" alt="Portrait of Callum Mercer sitting at a sunny European sidewalk cafe with a notebook and espresso" class="w-full aspect-[3/4] object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkuCCDys-p_cYDaCWbBEHvfJR485vV2I0P9Pvq4cK6BvlFMWAcEao4KWB_oPiHspbpizR1BfORD76B736I_fWGx93U9vaoqcMM8sXNFKKBGTjHe0OsQ2W1xB52ovM0Lj9kKtBw34xO5CUZqXve-Ip_NtyofJ3waqibfCas4_ulLoDK2i0Mxt9ID6OEPbhVuLxVTbX2DDxlEU_fPCh3lDoWE6-hpzaVwYFMfvpJHjvGlFPFAhJSB_5IdsYYGGU" alt="Retrato de Callum Mercer sentado en la terraza soleada de un café europeo con una libreta y un espresso" class="w-full aspect-[3/4] object-cover">
               </figure>
             </div>
 
             <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
               <div class="flex flex-col gap-gutter-xs">
-                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">About the writer</span>
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Sobre el autor</span>
                 <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Callum Mercer</h2>
                 <p class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">
-                  Urban budget backpacker, transit nerd &amp; street-food journalist
+                  Mochilero urbano de bajo presupuesto, entusiasta del transporte público y cronista gastronómico
                 </p>
               </div>
 
               <div class="flex flex-col gap-gutter-md max-w-prose">
                 <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
-                  For the past eight years I have crossed continents with a single 35L carry-on—staying in social hostels, riding overnight trains, and eating at neighborhood market stalls across Europe, Asia, and Latin America.
+                  Durante los últimos ocho años he cruzado continentes con una sola mochila de 35 litros: alojándome en hostales sociales, viajando en trenes nocturnos y comiendo en puestos de mercado por Europa, Asia y Latinoamérica.
                 </p>
                 <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Wayfarer Ledger is my independent notebook of real daily budgets, reliable metro passes, and walkable neighborhoods where your money goes twice as far.
+                  Wayfarer Ledger es mi cuaderno independiente con presupuestos diarios reales, abonos de metro fiables y barrios caminables donde tu dinero rinde el doble.
                 </p>
               </div>
 
               <div class="grid grid-cols-3 gap-gutter-md md:gap-gutter-lg py-gutter-md border-y border-light-outline-variant max-w-lg">
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-headline text-headline-sm md:text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">38</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Cities mapped</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Ciudades mapeadas</span>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-headline text-headline-sm md:text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">42</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Hostels tested</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Hostales probados</span>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-headline text-headline-sm md:text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">19</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Countries</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Países</span>
                 </div>
               </div>
 
@@ -476,13 +460,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <!-- COMPONENT: button-with-icon -->
                 <a href="#latest-articles" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
-                  <span data-design-text-token="label-lg">Read Callum&#39;s city guides</span>
+                  <span data-design-text-token="label-lg">Leer guías de Callum</span>
                 </a>
 
                 <!-- COMPONENT: chip-with-icon -->
                 <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-body text-label-md">
                   <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">location_on</span>
-                  <span data-design-text-token="label-md">Currently in Lisbon, Portugal</span>
+                  <span data-design-text-token="label-md">Actualmente en Lisboa, Portugal</span>
                 </span>
               </div>
             </div>
@@ -495,16 +479,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Footer -->
     <footer class="border-t border-light-outline-variant bg-light-surface">
-      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
-          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Wayfarer Ledger</span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">• © 2026 Callum Mercer</span>
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Upper Footer: Brand + Social Icons (Left) & Newsletter Form (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start border-b border-light-outline-variant pb-gutter-xl">
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-surface w-fit">
+              <span class="material-symbols-outlined text-[24px] text-light-secondary" aria-hidden="true">luggage</span>
+              <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">Wayfarer Ledger</span>
+            </a>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty" data-design-text-token="body-md">
+              Guías independientes para recorrer ciudades del mundo con mochila de cabina y presupuesto real.
+            </p>
+
+            <!-- Social Media Links Icons -->
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs" aria-label="Redes sociales">
+              <a href="#instagram" aria-label="Instagram" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="#youtube" aria-label="YouTube" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              </a>
+              <a href="#x" aria-label="X" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+              </a>
+              <a href="#tiktok" aria-label="TikTok" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-secondary flex items-center justify-center transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Newsletter Form Register -->
+          <div class="lg:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Boletín semanal</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                Recibe nuevas guías urbanas y presupuestos reales en tu correo
+              </h3>
+            </div>
+
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+              <input type="email" id="newsletter-email" required placeholder="tu@correo.com" aria-label="Correo electrónico para el boletín" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-light-primary-container hover:text-light-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg">Suscribirme</span>
+              </button>
+            </form>
+
+            <p id="newsletter-status" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Sin spam. Solo una crónica urbana cada domingo. Al registrarte aceptas nuestro <a href="#aviso-privacidad" class="text-light-secondary underline hover:text-light-on-surface">Aviso de Privacidad</a>.
+            </p>
+          </div>
+
         </div>
-        <div class="flex items-center gap-gutter-lg">
-          <a href="#hero" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="body-sm">Featured</a>
-          <a href="#latest-articles" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="body-sm">Latest articles</a>
-          <a href="#about-writer" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="body-sm">About the writer</a>
+
+        <!-- Lower Footer: Copyright & Links + Aviso de Privacidad -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Wayfarer Ledger</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">• © 2026 Callum Mercer</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-lg">
+            <a href="#hero" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="body-sm">Destacado</a>
+            <a href="#latest-articles" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="body-sm">Últimos artículos</a>
+            <a href="#about-writer" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="body-sm">Sobre el autor</a>
+            <a href="#aviso-privacidad" class="font-body text-body-sm text-light-secondary hover:text-light-on-surface underline transition-colors duration-state-change" data-design-text-token="body-sm">Aviso de Privacidad</a>
+          </div>
         </div>
+
       </div>
     </footer>
 
@@ -512,75 +555,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      var isDark = false;
-      var themeBtn = document.getElementById('theme-toggle');
-      var themeIcon = document.getElementById('theme-icon');
-
-      if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          isDark = !isDark;
-          themeBtn.setAttribute('aria-pressed', String(isDark));
-          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
-
-          var fromPrefix = isDark ? 'light-' : 'dark-';
-          var toPrefix = isDark ? 'dark-' : 'light-';
-          var els = document.querySelectorAll('body, body *');
-          els.forEach(function (el) {
-            if (!el.className || typeof el.className !== 'string') return;
-            if (el.className.indexOf(fromPrefix) !== -1) {
-              el.className = el.className.split(fromPrefix).join(toPrefix);
-            }
-          });
+      var form = document.getElementById('newsletter-form');
+      var emailInput = document.getElementById('newsletter-email');
+      var status = document.getElementById('newsletter-status');
+      if (form && emailInput && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = emailInput.value.trim();
+          if (!val) return;
+          status.textContent = '¡Gracias por suscribirte (' + val + ')! Revisa tu bandeja de entrada este domingo.';
+          status.classList.remove('text-light-on-surface-variant');
+          status.classList.add('text-light-secondary');
+          emailInput.value = '';
         });
       }
-
-      var copy = {
-        en: {
-          dispatches: 'Dispatches',
-          featured: 'Featured Story',
-          map: 'Trip Map',
-          plan: 'Plan Trip',
-          profile: 'Saved Profile',
-          cta: 'Plan trip'
-        },
-        es: {
-          dispatches: 'Crónicas',
-          featured: 'Artículo destacado',
-          map: 'Mapa de ruta',
-          plan: 'Planificar viaje',
-          profile: 'Perfil guardado',
-          cta: 'Planificar'
-        }
-      };
-
-      var langEn = document.getElementById('lang-en');
-      var langEs = document.getElementById('lang-es');
-
-      function setLang(lang) {
-        var c = copy[lang];
-        if (!c) return;
-        document.documentElement.lang = lang;
-        document.getElementById('nav-dispatches').textContent = c.dispatches;
-        document.getElementById('nav-featured').textContent = c.featured;
-        document.getElementById('nav-map').textContent = c.map;
-        document.getElementById('nav-plan').textContent = c.plan;
-        document.getElementById('nav-profile').textContent = c.profile;
-        document.getElementById('cta-plan').textContent = c.cta;
-
-        var prefix = isDark ? 'dark-' : 'light-';
-        [langEn, langEs].forEach(function (btn) {
-          var active = btn.id === 'lang-' + lang;
-          btn.setAttribute('aria-pressed', String(active));
-          if (active) {
-            btn.className = 'lang-btn px-2 py-1 rounded-full bg-' + prefix + 'primary text-' + prefix + 'on-primary font-mono text-mono-sm transition-colors duration-state-change';
-          } else {
-            btn.className = 'lang-btn px-2 py-1 rounded-full text-' + prefix + 'on-surface-variant hover:text-' + prefix + 'on-surface font-mono text-mono-sm transition-colors duration-state-change';
-          }
-        });
-      }
-
-      if (langEn) langEn.addEventListener('click', function () { setLang('en'); });
-      if (langEs) langEs.addEventListener('click', function () { setLang('es'); });
     })();
   </script>
 
