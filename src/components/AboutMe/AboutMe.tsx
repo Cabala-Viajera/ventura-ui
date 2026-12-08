@@ -16,7 +16,7 @@ export default function AboutMe(): JSX.Element {
         <div className='grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12'>
           <figure className='relative aspect-3/4 overflow-hidden rounded-md border border-outline-variant bg-surface-container lg:col-span-4'>
             <Image
-              src='/defaultProfile.webp'
+              src='/backpacker.webp'
               alt={t('aboutAlt')}
               fill
               sizes='(min-width: 1200px) 373px, (min-width: 1024px) 32vw, 100vw'
