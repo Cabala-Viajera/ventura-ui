@@ -9,6 +9,7 @@ Add one row per reference as they are created:
 | Area | Reference | Status | Relevant code |
 | --- | --- | --- | --- |
 | Home page | [Home reference](./home/README.md) | Unknown | [Home page](../../src/app/[locale]/page.tsx) |
+| Article detail | [Article detail reference](./blog_post/README.md) | Unknown | [Article page](../../src/app/[locale]/[slug]/page.tsx) |
 
 ## Add a reference
 

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import messages from '@/i18n/messages/es.json'
 import BackpackingRoutesPage, {
   generateMetadata as routesMetadata,
 } from './[locale]/rutas-mochileras/page'
@@ -39,6 +40,9 @@ describe.each([
   it('renders its placeholder and metadata when enabled', async () => {
     vi.stubEnv(flag, 'true')
     expect(page().props.section).toBe(section)
-    expect(await metadata()).toHaveProperty('robots', { index: false })
+    expect(await metadata()).toEqual({
+      title: messages.header[section],
+      robots: { index: false },
+    })
   })
 })

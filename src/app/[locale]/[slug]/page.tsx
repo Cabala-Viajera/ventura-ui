@@ -2,7 +2,8 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { getPost, postPath, postAlternates, staticPath } from '@/i18n/content'
 import type { Metadata } from 'next'
-import { Error, Hero, ShareButtons } from '@components'
+import { Error, ShareButtons } from '@components'
+import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons'
 import Link from 'next/link'
@@ -73,15 +74,21 @@ const PostPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
       alert: PortableTextAlert,
     },
     block: {
-      normal: ({ children }) => <p className='mb-5'>{children}</p>,
+      normal: ({ children }) => <p className='mb-gutter-lg'>{children}</p>,
       h1: ({ children }) => (
-        <h1 className='mt-8 mb-4 text-3xl font-bold'>{children}</h1>
+        <h1 className='mt-gutter-xl mb-gutter-md font-serif text-headline-lg-mobile text-on-surface md:text-headline-lg'>
+          {children}
+        </h1>
       ),
       h2: ({ children }) => (
-        <h2 className='mt-8 mb-4 text-2xl font-bold'>{children}</h2>
+        <h2 className='mt-gutter-xl mb-gutter-md font-serif text-headline-md text-on-surface'>
+          {children}
+        </h2>
       ),
       h3: ({ children }) => (
-        <h3 className='mt-6 mb-3 text-xl font-bold'>{children}</h3>
+        <h3 className='mt-gutter-lg mb-gutter-sm font-serif text-headline-sm text-on-surface'>
+          {children}
+        </h3>
       ),
     },
     list: {
@@ -97,6 +104,10 @@ const PostPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
       number: ({ children }) => <li className='my-2'>{children}</li>,
     },
   }
+
+  const image = post.thumbnailImgUrl?.asset?.url || post.imgUrl?.asset?.url
+  const date = post.publishedAt ? new Date(post.publishedAt) : null
+  const validDate = date && !Number.isNaN(date.getTime())
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -117,40 +128,67 @@ const PostPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
           __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      <Hero
-        title={post.country || ''}
-        imgHeight={550}
-        imgUrl={post.thumbnailImgUrl?.asset?.url || ''}
-      />
-      <section className='mx-auto lg:mx-[15%] grid lg:grid-cols-[max-content_minmax(0,1fr)] min-h-[50vh] w-full lg:w-[70%] px-4 sm:px-6 lg:px-0 my-6 lg:my-10 gap-6 lg:gap-10'>
-        <div className='min-w-0 font-bold text-secondary flex items-start'>
-          <Link href={staticPath(locale)} className='flex items-center gap-2'>
-            <FontAwesomeIcon
-              icon={faArrowLeftLong}
-              className='text-xl lg:text-3xl'
-              aria-hidden='true'
-            />
-            <span className='text-xl lg:text-3xl'>{t('home')}</span>
+      <article className='mx-auto flex max-w-editorial flex-col gap-gutter-xl px-page-margin py-gutter-xl md:py-section'>
+        <header className='mx-auto flex w-full max-w-190 flex-col gap-gutter-md'>
+          <Link
+            href={staticPath(locale)}
+            className='inline-flex w-fit items-center gap-gutter-sm font-sans text-label-lg text-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2'
+          >
+            <FontAwesomeIcon icon={faArrowLeftLong} aria-hidden='true' />
+            {t('home')}
           </Link>
-        </div>
-        <article className='w-full min-w-0 wrap-anywhere'>
-          <h1>{post.title}</h1>
+          {(post.country || validDate) && (
+            <div className='flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm'>
+              {post.country && (
+                <span className='rounded-full bg-secondary-container px-gutter-md py-1 text-on-secondary-container uppercase'>
+                  {post.country}
+                </span>
+              )}
+              {validDate && (
+                <time
+                  dateTime={post.publishedAt}
+                  className='text-on-surface-variant tabular-nums'
+                >
+                  {new Intl.DateTimeFormat(locale, {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    timeZone: 'UTC',
+                  }).format(date)}
+                </time>
+              )}
+            </div>
+          )}
+          <h1 className='font-serif text-display-lg-mobile text-balance text-on-surface md:text-display-lg'>
+            {post.title}
+          </h1>
+          <p className='font-sans text-body-lg text-pretty text-on-surface-variant'>
+            {post.description}
+          </p>
           <ShareButtons
             title={post.title}
             url={`${SITE_URL}${postPath(locale, slug)}`}
           />
-          <section className='py-6 lg:py-8 text-body-md sm:text-body-lg'>
-            <div className='mb-6 lg:mb-10'>{post.description}</div>
-            <section className='text-left md:text-justify'>
-              {Array.isArray(post.content) ? (
-                <PortableText value={post.content} components={ptComponents} />
-              ) : (
-                <div>{t('unavailable')}</div>
-              )}
-            </section>
-          </section>
-        </article>
-      </section>
+        </header>
+        {image && (
+          <figure className='relative mx-auto aspect-video w-full max-w-240 overflow-hidden rounded-md border border-outline-variant bg-surface-container'>
+            <Image
+              src={image}
+              alt={post.title}
+              fill
+              sizes='(min-width: 960px) 960px, 100vw'
+              className='object-cover'
+            />
+          </figure>
+        )}
+        <div className='mx-auto w-full max-w-190 min-w-0 wrap-anywhere font-sans text-body-md text-on-surface-variant sm:text-body-lg'>
+          {Array.isArray(post.content) ? (
+            <PortableText value={post.content} components={ptComponents} />
+          ) : (
+            <div>{t('unavailable')}</div>
+          )}
+        </div>
+      </article>
     </>
   )
 }
