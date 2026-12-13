@@ -1,6 +1,8 @@
 {
   "heroTitle": "Discover your next adventure",
   "heroSubtitle": "A guide for backpackers and budget travelers",
+  "readArticle": "Read the article",
+  "meetWriter": "Meet the writer",
   "latest": "Latest articles",
   "allArticles": "All articles",
   "more": "Read more",
@@ -12,7 +14,13 @@
   "untitled": "Untitled",
   "notAvailable": "Not available",
   "about": "About me",
-  "aboutAlt": "About us",
+  "aboutAlt": "Portrait of Claudio",
+  "aboutDescriptor": "Software developer and backpacker",
+  "aboutReadArticles": "Read the latest articles",
+  "aboutCities": "Cities mapped",
+  "aboutAirports": "Airports tested",
+  "aboutCountries": "Countries",
+  "aboutLocation": "Currently in Mexico City, Mexico",
   "aboutBio": "Hi! My name is Claudio. I am a software developer and backpacker.",
   "aboutStory": "I have visited 8 countries and 20 cities around the world in three years. I write this blog to share my experiences and help other travelers with the questions I had when planning my trips. I love making my travel dreams come true and hearing other people share their adventures. I hope I can inspire you to discover your next destination.",
   "aboutGoal": "My travel goal is to travel around the world in 6 months.",
@@ -58,6 +66,16 @@
   "inspiration": "Weekly inspiration",
   "dismiss": "Dismiss notification",
   "switchLanguage": "Change language",
+  "header": {
+    "menu": "Menu",
+    "navigation": "Primary navigation",
+    "guides": "Guides",
+    "backpackingRoutes": "Backpacking Routes",
+    "myTrips": "My Trips",
+    "planTrip": "Plan a Trip",
+    "darkMode": "Dark mode",
+    "comingSoon": "Coming soon"
+  },
   "siteDescription": "Travel stories and personal experiences from around the world.",
   "articlesDescription": "All articles from Cábala Viajera.",
   "postMissing": "Article not found",
@@ -109,5 +127,9 @@
   "lastUpdated": "Last updated:",
   "onThisPage": "On this page",
   "privacyContents": "Privacy notice contents",
-  "returnHome": "← Back to home"
+  "returnHome": "← Back to home",
+  "footerFeatured": "Featured",
+  "footerAbout": "About the writer",
+  "footerNavigation": "Footer navigation",
+  "newsletterPrivacy": "By subscribing, please consult our"
 }

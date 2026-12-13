@@ -1,6 +1,8 @@
 {
   "heroTitle": "Descubre tu próxima aventura",
   "heroSubtitle": "Guia para mochileros y viajeros con presupuesto",
+  "readArticle": "Leer artículo",
+  "meetWriter": "Conoce al autor",
   "latest": "Últimas publicaciones",
   "allArticles": "Todos los artículos",
   "more": "Ver más",
@@ -12,7 +14,13 @@
   "untitled": "Sin título",
   "notAvailable": "No disponible",
   "about": "Sobre mí",
-  "aboutAlt": "Quienes somos",
+  "aboutAlt": "Retrato de Claudio",
+  "aboutDescriptor": "Desarrollador de software y viajero mochilero",
+  "aboutReadArticles": "Leer las últimas publicaciones",
+  "aboutCities": "Ciudades exploradas",
+  "aboutAirports": "Aeropuertos probados",
+  "aboutCountries": "Países",
+  "aboutLocation": "Actualmente en Ciudad de México, México",
   "aboutBio": "Hola! Mi nombre es Claudio, soy desarrollador de software y viajero mochilero.",
   "aboutStory": "Eh visitado 8 paises y 20 ciudades alrededor del mundo en tres años y escribo este blog para compartir mis experiencias y poder ayudar a otros viajeros con las dudas que yo tenia cuando planeaba mis viajes. Me gusta cumplir mis sueños viajando y escuchar a otros compartir sus aventuras alrededor del mundo. Espero pueda animarte a descubrir tu próximo destino.",
   "aboutGoal": "Mi objetivo viajero es darle la vuelta al mundo en 6 meses.",
@@ -58,6 +66,16 @@
   "inspiration": "Inspiración semanal",
   "dismiss": "Cerrar notificación",
   "switchLanguage": "Cambiar idioma",
+  "header": {
+    "menu": "Menú",
+    "navigation": "Navegación principal",
+    "guides": "Guías",
+    "backpackingRoutes": "Rutas Mochileras",
+    "myTrips": "Mis Viajes",
+    "planTrip": "Planificar Viaje",
+    "darkMode": "Modo oscuro",
+    "comingSoon": "Próximamente"
+  },
   "siteDescription": "Blog de viajes y experiencias personales alrededor del mundo.",
   "articlesDescription": "Todas las publicaciones de Cábala Viajera.",
   "postMissing": "Publicación no encontrada",
@@ -109,5 +127,9 @@
   "lastUpdated": "Última actualización:",
   "onThisPage": "En esta página",
   "privacyContents": "Contenido del aviso de privacidad",
-  "returnHome": "← Volver al inicio"
+  "returnHome": "← Volver al inicio",
+  "footerFeatured": "Destacado",
+  "footerAbout": "Sobre el autor",
+  "footerNavigation": "Navegación del pie de página",
+  "newsletterPrivacy": "Al suscribirte, consulta nuestro"
 }

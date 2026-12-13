@@ -2,13 +2,13 @@ import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createTranslator, NextIntlClientProvider } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
-import MainBlogList from './_components/MainBlogList/MainBlogList'
+import MainBlogList from '@/components/MainBlogList/MainBlogList'
 import ArticlesPage from './[locale]/articulos/page'
 import sitemap from './sitemap'
 import type { Locale } from '@/i18n/routing'
 import en from '@/i18n/messages/en.json'
 import es from '@/i18n/messages/es.json'
-import { SITE_URL } from './_utils/constants'
+import { SITE_URL } from '@/utils/constants'
 
 const { fetch } = vi.hoisted(() => ({ fetch: vi.fn() }))
 vi.mock('@utils/sanityClient', () => ({ sanityClient: { fetch } }))
@@ -43,7 +43,9 @@ describe.each(['es', 'en'] as const)('%s published posts', locale => {
         slug: { current: 'independent' },
       }
       fetch.mockResolvedValue(
-        page === 'home' ? [post] : { posts: [post], total: 1 }
+        page === 'home'
+          ? [{ ...post, _id: 'featured' }, post]
+          : { posts: [post], total: 1 }
       )
       const ui =
         page === 'home'
@@ -59,7 +61,9 @@ describe.each(['es', 'en'] as const)('%s published posts', locale => {
         </NextIntlClientProvider>
       )
       expect(
-        screen.getByRole('link', { name: post.title }).getAttribute('href')
+        screen
+          .getByRole('link', { name: new RegExp(post.title) })
+          .getAttribute('href')
       ).toBe(`${locale === 'en' ? '/en' : ''}/independent`)
       const [query, params, options] = fetch.mock.lastCall!
       expect(params.locale).toBe(locale)

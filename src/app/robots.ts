@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { SITE_URL } from './_utils/constants'
+import { SITE_URL } from '@/utils/constants'
 
 export default function robots(): MetadataRoute.Robots {
   return {

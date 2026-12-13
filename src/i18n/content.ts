@@ -1,8 +1,8 @@
 import { cache } from 'react'
 import { sanityClient } from '@utils/sanityClient'
-import type { Post } from '@/app/_models/Post'
+import type { Post } from '@/models/Post'
 import type { Locale } from './routing'
-import { SITE_URL } from '@/app/_utils/constants'
+import { SITE_URL } from '@/utils/constants'
 
 export const languageFilter = 'language == $locale'
 import { postPath, staticPath } from './content-paths'

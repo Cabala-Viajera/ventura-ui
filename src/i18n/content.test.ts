@@ -6,7 +6,7 @@ import {
   staticAlternates,
 } from './content'
 import { staticPath, postPath } from './content-paths'
-import { SITE_URL } from '@/app/_utils/constants'
+import { SITE_URL } from '@/utils/constants'
 import es from './messages/es.json'
 import en from './messages/en.json'
 import { routing } from './routing'

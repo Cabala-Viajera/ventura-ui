@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import type { Post } from '../../_models/Post'
-import { SITE_URL } from '../../_utils/constants'
+import type { Post } from '@/models/Post'
+import { SITE_URL } from '@/utils/constants'
 import PostPage from './page'
 import { getLocale } from 'next-intl/server'
 
@@ -17,7 +17,7 @@ vi.mock('@components', () => ({
   ShareButtons: () => null,
 }))
 
-vi.mock('../../_components/Sanity/SanityComponents', () => ({
+vi.mock('@/components/Sanity/SanityComponents', () => ({
   PortableTextImage: () => null,
 }))
 
@@ -40,6 +40,43 @@ async function renderPost(overrides: Partial<Post> = {}) {
   const document = new DOMParser().parseFromString(html, 'text/html')
   return { article, document }
 }
+
+describe('article layout', () => {
+  it('renders available article metadata and the featured image', async () => {
+    const { document } = await renderPost({
+      country: 'México',
+      publishedAt: '2026-10-14T12:00:00Z',
+    })
+    expect(document.querySelector('h1')?.textContent).toBe(post.title)
+    expect(document.querySelector('header')?.textContent).toContain('México')
+    expect(document.querySelector('time')?.getAttribute('datetime')).toBe(
+      '2026-10-14T12:00:00Z'
+    )
+    expect(document.querySelector('figure img')?.getAttribute('alt')).toBe(
+      post.title
+    )
+  })
+
+  it('uses the thumbnail when the main image is missing and omits invalid dates', async () => {
+    const { document } = await renderPost({
+      imgUrl: undefined,
+      thumbnailImgUrl: {
+        asset: { url: 'https://cdn.sanity.io/thumbnail.jpg' },
+      },
+      publishedAt: 'invalid',
+    })
+    expect(document.querySelector('figure img')).not.toBeNull()
+    expect(document.querySelector('time')).toBeNull()
+  })
+
+  it('omits the featured image when neither image is available', async () => {
+    const { document } = await renderPost({
+      imgUrl: undefined,
+      thumbnailImgUrl: undefined,
+    })
+    expect(document.querySelector('figure')).toBeNull()
+  })
+})
 
 describe('article JSON-LD', () => {
   it('renders tip alerts from post content with formatted text', async () => {
