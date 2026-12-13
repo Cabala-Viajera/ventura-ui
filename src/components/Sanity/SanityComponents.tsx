@@ -22,7 +22,7 @@ export const PortableTextImage = ({
   const isPortrait = height > width
 
   return (
-    <div className='w-full my-6 md:my-10 rounded-lg'>
+    <div className='w-full my-6 md:my-10'>
       <Image
         src={builder.image(value).width(700).fit('max').auto('format').url()}
         alt={value.alt || ''}
@@ -33,7 +33,7 @@ export const PortableTextImage = ({
             ? '(max-width: 500px) 100vw, 500px'
             : '(max-width: 700px) 100vw, 700px'
         }
-        className={`w-full h-auto rounded-lg mx-auto shadow-lg ${
+        className={`w-full h-auto rounded-md mx-auto ${
           isPortrait ? 'max-w-125' : 'max-w-175'
         }`}
       />

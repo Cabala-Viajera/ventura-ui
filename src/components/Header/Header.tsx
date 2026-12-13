@@ -52,7 +52,7 @@ const Header = () => {
           className={`inline-flex min-h-11 w-fit items-center gap-gutter-sm rounded-sm font-serif text-headline-sm whitespace-nowrap transition-colors hover:text-secondary ${focusOutline}`}
         >
           <Image
-            src='/assets/logo_cabala_noletters.png'
+            src='/assets/logo_cabala_noletters-removebg.png'
             alt=''
             width={32}
             height={32}

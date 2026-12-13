@@ -18,8 +18,8 @@ vi.mock('next/font/google', () => ({
 
 vi.mock('next-intl/server', () => ({
   getLocale: vi.fn(async () => 'es'),
-  getTranslations: vi.fn(async () =>
-    createTranslator({ locale: 'es', messages })
+  getTranslations: vi.fn(async (namespace?: 'header') =>
+    createTranslator({ locale: 'es', messages, namespace })
   ),
   setRequestLocale: vi.fn(),
 }))

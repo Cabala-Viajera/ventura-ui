@@ -251,11 +251,4 @@ motion:
 
 ## Components
 
-Component implementations live as individual HTML sticker sheet files in
-`components/`. Each file contains the canonical, styled HTML components with
-`<!-- COMPONENT: name -->` comment markers. Read each file before use.
-
-- **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`
-- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
-- **Chip** → `@components/chip.html` — `chip-action`, `chip-input`, `chip-with-icon`
-- **Typography** → `@components/typography.html` — `typography-display`, `typography-body`, `typography-label`
+React components live in [`src/components/`](./src/components/). Use the shared tokens in [`src/app/globals.css`](./src/app/globals.css) and consult the [reference index](./design/references/README.md) for page-specific visual evidence. Reference HTML may include component markers, but it is not the application implementation.
